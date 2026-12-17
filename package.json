@@ -1,0 +1,11 @@
+{
+  "name": "together-watch-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny two-person synchronized watch room.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

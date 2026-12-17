@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>一起看 · Together Watch</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">◒</span><span>一起看</span></div><span class="live-pill"><i></i><span id="connectionText">正在连接</span></span></header>
+    <section class="hero"><p class="eyebrow">PRIVATE WATCH ROOM</p><h1>把距离缩短到<br /><em>同一秒。</em></h1><p class="lede">打开同一个视频链接，播放、暂停和进度会自动同步。</p></section>
+    <section class="card setup-card">
+      <div class="field-row"><label for="roomInput">房间号</label><div class="inline"><input id="roomInput" maxlength="8" placeholder="例如 DATE88" /><button id="joinButton" class="primary">进入房间</button></div><small>分享房间号给对方即可一起看</small></div>
+      <div class="field-row"><label for="urlInput">视频直链</label><div class="inline"><input id="urlInput" placeholder="https://example.com/movie.mp4" /><button id="setVideoButton" class="secondary">加载视频</button></div><small>需要是浏览器可以直接播放的 MP4、WebM 等地址</small></div>
+      <div class="field-row local-row"><label for="fileInput">或者选择本地视频</label><div class="inline"><input id="fileInput" type="file" accept="video/*" /><span class="local-hint">两个人各自选择同一份文件，视频不会上传</span></div></div>
+      <div class="room-meta"><span>房间 <strong id="roomLabel">未加入</strong></span><span><b id="memberCount">0</b> 人在线</span><button id="copyButton" class="text-button">复制邀请链接</button></div>
+    </section>
+    <section class="player-card"><div class="player-wrap"><video id="player" controls playsinline></video><div id="emptyState" class="empty-state"><div class="play-icon">▶</div><h2>等待视频</h2><p>先进入房间，再粘贴一个可播放的视频直链。</p></div></div><div class="sync-note"><span class="sync-dot"></span><span id="syncText">进入房间后，播放控制会自动同步</span></div></section>
+    <footer><span>两个人 · 一个房间 · 同一部电影</span><span>视频不会经过本站服务器</span></footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
