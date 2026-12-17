@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Together Watch Sync",
+  "version": "0.1.0",
+  "description": "Synchronize an HTML5 video between two browsers without transferring video data.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Together Watch Sync",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

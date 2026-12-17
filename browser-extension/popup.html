@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Together Watch Sync</title>
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{width:320px;margin:0;padding:18px;background:#161814;color:#f6f1e8;font:13px system-ui,sans-serif}h1{font-size:18px;margin:0 0 14px}label{display:block;color:#aaa;margin:11px 0 6px}input,button,select{width:100%;border:1px solid #3b4035;border-radius:8px;background:#20231e;color:inherit;padding:9px}button{cursor:pointer;background:#e7f45a;color:#20241a;border:0;font-weight:700;margin-top:12px}.secondary{background:#33382e;color:#f6f1e8}.status{margin:12px 0;color:#a9a49c;min-height:18px}.videos{display:grid;gap:6px;margin-top:8px}.video-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px;border:1px solid #343931;border-radius:7px}.video-item button{width:auto;margin:0;padding:5px 8px}.muted{color:#777b73;font-size:11px;line-height:1.4}
+  </style>
+</head>
+<body>
+  <h1>一起看 · 浏览器同步</h1>
+  <label for="room">房间号</label><input id="room" maxlength="8" placeholder="例如 DATE88" />
+  <label for="backend">同步服务</label><input id="backend" value="wss://together-watch-h07o.onrender.com" />
+  <button id="scan" class="secondary">扫描当前页面视频</button>
+  <div id="videos" class="videos"></div>
+  <button id="connect">连接并开始同步</button>
+  <button id="disconnect" class="secondary">停止同步</button>
+  <div id="status" class="status">未连接</div>
+  <div class="muted">扩展只同步播放状态，不读取、下载或转发视频内容。若页面没有标准 video 元素，可能无法适配。</div>
+  <script src="popup.js"></script>
+</body>
+</html>

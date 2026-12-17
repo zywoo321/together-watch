@@ -16,6 +16,12 @@
 
 项目内的 `render.yaml` 已配置好启动命令和健康检查。把这个项目推送到 GitHub 后，在 Render 选择 **New → Blueprint**，连接该仓库并部署。Render 会执行 `npm install` 和 `npm start`，完成后生成一个 `onrender.com` 地址；把这个 HTTPS 地址发给对方即可。Render 会把 WebSocket 连接转发到同一个服务。
 
+### 浏览器扩展
+
+`browser-extension/` 是 Chrome/Edge Manifest V3 扩展。打开 `chrome://extensions` 或 `edge://extensions`，启用开发者模式，选择“加载已解压的扩展程序”，再选择 `browser-extension` 文件夹。两个人打开同一电影网站页面后，在扩展弹窗输入相同房间号，扫描并选择页面中的视频，再点击连接即可同步。
+
+扩展只同步播放状态，不提取、下载或转发视频内容。更新扩展或后端后，需要把 `server.js`、`public/app.js` 和 `browser-extension/` 一起提交到 GitHub；Render 检测到新提交后重新部署。
+
 视频有两种用法：粘贴浏览器能直接播放的 MP4/WebM 直链；或者两个人各自点击“选择本地视频”，选择同一份文件。普通网页链接、视频网站页面地址和受 DRM 保护的流媒体地址不能直接放进 `<video>` 播放器。
 
 ## 当前限制

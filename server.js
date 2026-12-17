@@ -9,14 +9,14 @@ const rooms = new Map();
 
 function roomFor(code) {
   if (!rooms.has(code)) {
-    rooms.set(code, { clients: new Set(), videoUrl: '', status: 'paused', position: 0, updatedAt: Date.now() });
+    rooms.set(code, { clients: new Set(), videoUrl: '', sourceKey: '', status: 'paused', position: 0, rate: 1, updatedAt: Date.now() });
   }
   return rooms.get(code);
 }
 
 function snapshot(room) {
   const elapsed = room.status === 'playing' ? (Date.now() - room.updatedAt) / 1000 : 0;
-  return { videoUrl: room.videoUrl, status: room.status, position: Math.max(0, room.position + elapsed), updatedAt: Date.now() };
+  return { videoUrl: room.videoUrl, sourceKey: room.sourceKey, status: room.status, position: Math.max(0, room.position + elapsed), rate: room.rate, updatedAt: Date.now() };
 }
 
 function broadcast(room, payload, except) {
@@ -87,13 +87,15 @@ function handleSocket(socket) {
     }
     if (!room || !['state', 'set-video'].includes(message.type)) return;
     if (message.type === 'set-video') {
-      room.videoUrl = String(message.videoUrl || '').trim(); room.position = 0; room.status = 'paused'; room.updatedAt = Date.now();
+      room.videoUrl = String(message.videoUrl || '').trim(); room.sourceKey = String(message.sourceKey || '').trim(); room.position = 0; room.status = 'paused'; room.rate = 1; room.updatedAt = Date.now();
       broadcast(room, { type: 'state', state: snapshot(room) }); return;
     }
     if (message.type === 'state') {
       const state = message.state || {};
       room.status = state.status === 'playing' ? 'playing' : 'paused';
       room.position = Number.isFinite(Number(state.position)) ? Math.max(0, Number(state.position)) : 0;
+      room.rate = Number.isFinite(Number(state.rate)) && Number(state.rate) > 0 ? Math.min(4, Number(state.rate)) : 1;
+      if (state.sourceKey) room.sourceKey = String(state.sourceKey).slice(0, 500);
       room.updatedAt = Date.now();
       broadcast(room, { type: 'state', state: snapshot(room) }, socket);
     }
